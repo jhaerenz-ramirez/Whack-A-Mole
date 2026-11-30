@@ -4,7 +4,8 @@
     box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
     width: 100%;
     min-height: 100%;
 }
@@ -20,12 +21,12 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
 
     overflow-x: hidden;
-    overflow-y: auto;
+    padding: 20px 12px;
 
     cursor: none;
-    padding: 20px;
 }
 
 /* GAME CONTAINER */
@@ -38,29 +39,58 @@ body {
     flex-direction: column;
     align-items: center;
 
-    gap: clamp(8px, 1.5vh, 18px);
+    gap: 20px;
 }
 
 /* GAME INFORMATION */
 
 .game-info {
-    text-align: center;
     width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .score {
-    font-size: clamp(1.5rem, 5vw, 4rem);
-    margin-bottom: .2em;
+    font-size: clamp(2rem, 7vw, 4rem);
+    margin-bottom: 10px;
 }
 
 .timer {
-    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-size: clamp(1.4rem, 4vw, 2rem);
     margin-bottom: 10px;
 }
 
 .high-score {
-    font-size: clamp(1rem, 2.5vw, 1.5rem);
-    margin-bottom: 5px;
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    margin-bottom: 20px;
+}
+
+/* BUTTONS */
+
+.reset,
+.start {
+    padding: 12px 25px;
+    background-color: #473304;
+    color: white;
+    border: none;
+    border-radius: 10px;
+
+    font-size: clamp(0.9rem, 3vw, 1.2rem);
+
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.reset:hover,
+.start:hover {
+    background-color: #63490b;
+}
+
+button:disabled {
+    opacity: 0.6;
 }
 
 /* GAME BOARD */
@@ -72,18 +102,16 @@ body {
     aspect-ratio: 1 / 1;
 
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
 
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-
-    gap: clamp(10px, 3vw, 40px);
+    gap: clamp(12px, 3vw, 25px);
 }
 
 /* HOLES */
 
 .hole {
     background-color: #473304;
-
     border-radius: 50%;
 
     box-shadow:
@@ -93,22 +121,27 @@ body {
 
     position: relative;
     overflow: hidden;
+
+    touch-action: manipulation;
 }
 
 /* MOLE */
 
 .hole .mole {
     width: 70%;
+    height: auto;
 
     position: absolute;
     left: 50%;
     bottom: 0;
 
     transform: translateX(-50%);
-
     animation: rise .3s ease-out;
 
     cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 @keyframes rise {
@@ -121,11 +154,11 @@ body {
     }
 }
 
-/* HAMMER CURSOR */
+/* HAMMER */
 
 .cursor {
-    height: clamp(55px, 10vw, 110px);
-    width: clamp(50px, 9vw, 100px);
+    width: 100px;
+    height: 110px;
 
     position: fixed;
     top: 100px;
@@ -133,6 +166,7 @@ body {
 
     background-image: url('./hammer.png');
     background-size: 100% 100%;
+    background-repeat: no-repeat;
 
     transform: translate(-20%, -20%);
     transition: transform .1s;
@@ -145,30 +179,6 @@ body {
     transform: translate(-20%, -20%) rotate(-45deg);
 }
 
-/* BUTTONS */
-
-.reset, .start {
-    padding: clamp(10px, 2vw, 15px) clamp(18px, 4vw, 25px);
-
-    background-color: #473304;
-    color: white;
-
-    border: none;
-    border-radius: 8px;
-
-    font-size: clamp(.9rem, 2.5vw, 1.2rem);
-
-    cursor: pointer;
-}
-
-.reset {
-    margin-bottom: 5px;
-}
-
-.start:disabled {
-    opacity: .6;
-}
-
 /* START SCREEN */
 
 .start-screen {
@@ -179,53 +189,67 @@ body {
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
 
-    gap: clamp(15px, 3vh, 25px);
-
-    padding: 20px;
+    gap: 25px;
     text-align: center;
 
-    z-index: 10;
+    padding: 20px;
+    z-index: 30;
 }
 
 .start-screen h1 {
-    font-size: clamp(1.8rem, 7vw, 3rem);
+    font-size: clamp(2rem, 8vw, 3rem);
 }
 
 .ready-text {
-    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    font-size: clamp(2rem, 7vw, 2.5rem);
     color: #e9d98a;
 }
 
 .start-screen .start {
     padding: 15px 35px;
-    font-size: clamp(1rem, 3vw, 1.2rem);
+    font-size: 1.2rem;
+    margin: 0;
 }
 
 .start-screen.hide {
     display: none;
 }
 
-/* CREATOR */
-
 .creator {
     position: absolute;
-    bottom: max(20px, env(safe-area-inset-bottom));
+    bottom: 25px;
 
-    font-size: clamp(10px, 2vw, 14px);
-
-    color: rgba(255, 255, 255, .6);
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
     letter-spacing: 1px;
 }
 
-/* MOBILE */
+/* MOBILE AND TOUCH DEVICES */
+
+@media (pointer: coarse) {
+    body {
+        cursor: auto;
+    }
+
+    .cursor {
+        display: block;
+        width: 75px;
+        height: 85px;
+    }
+}
+
+/* SMALL SCREENS */
 
 @media (max-width: 600px) {
     body {
-        padding: 12px 10px;
+        padding: 15px 10px;
+    }
+
+    .game-container {
+        gap: 15px;
     }
 
     .board {
@@ -233,47 +257,38 @@ body {
         gap: clamp(10px, 3vw, 18px);
     }
 
+    .cursor {
+        width: 75px;
+        height: 85px;
+    }
+}
+
+/* SHORT SCREENS */
+
+@media (max-height: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        gap: 8px;
+    }
+
+    .board {
+        width: min(65vw, 48vh, 500px);
+        width: min(65vw, 48svh, 500px);
+    }
+
+    .score {
+        margin-bottom: 4px;
+    }
+
+    .timer,
     .high-score {
         margin-bottom: 5px;
     }
 
-    .cursor {
-        display: none;
-    }
-}
-
-/* SHORT SCREENS AND LANDSCAPE */
-
-@media (max-height: 600px) {
-    body {
-        padding-top: 10px;
-        padding-bottom: 10px;
-    }
-
-    .game-container {
-        gap: 6px;
-    }
-
-    .score {
-        font-size: clamp(1.3rem, 4vw, 2.5rem);
-    }
-
-    .timer {
-        font-size: clamp(1rem, 2.5vw, 1.5rem);
-        margin-bottom: 4px;
-    }
-
-    .high-score {
-        font-size: clamp(.9rem, 2vw, 1.2rem);
-        margin-bottom: 3px;
-    }
-
-    .board {
-        width: min(65vw, 48svh, 500px);
-        gap: clamp(8px, 2vw, 20px);
-    }
-
     .reset {
-        padding: 8px 16px;
+        margin-bottom: 2px;
     }
 }
